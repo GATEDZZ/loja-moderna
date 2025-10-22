@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loja Moderna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      background-color: #111;
+      color: #fff;
+      padding: 20px 0;
+    }
+
+    header .logo {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carrinho-icon {
+      cursor: pointer;
+      font-size: 18px;
+      color: white;
+      background-color: #4e54c8;
+      padding: 8px 15px;
+      border-radius: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #4e54c8, #8f94fb);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero .btn {
+      background-color: white;
+      color: #4e54c8;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .produtos {
+      margin: 60px auto;
+    }
+
+    .produtos h3 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .produto {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .produto:hover {
+      transform: translateY(-5px);
+    }
+
+    .produto img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .produto h4 {
+      margin: 15px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .produto button {
+      background-color: #4e54c8;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .produto button:hover {
+      background-color: #3b40b3;
+    }
+
+    .carrinho {
+      position: fixed;
+      right: 20px;
+      top: 100px;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 20px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 1000;
+      border-radius: 10px;
+    }
+
+    .carrinho h3 {
+      margin-bottom: 10px;
+    }
+
+    .carrinho ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+
+    .carrinho li {
+      margin-bottom: 5px;
+    }
+
+    .carrinho button {
+      background-color: #4e54c8;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #111;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1 class="logo">LojaMod</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#">Início</a></li>
+          <li><a href="#">Produtos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="carrinho-icon" onclick="abrirCarrinho()">🛒 <span id="cart-count">0</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Bem-vindo à LojaMod</h2>
+      <p>Produtos incríveis com design moderno e entrega rápida!</p>
+      <a href="#" class="btn">Ver Produtos</a>
+    </div>
+  </section>
+
+  <section class="produtos container">
+    <h3>Produtos em destaque</h3>
+    <div class="grid-produtos">
+      <div class="produto">
+        <img src="https://via.placeholder.com/300x200" alt="Produto 1">
+        <h4>Produto 1</h4>
+        <p>R$ <span class="preco">99.90</span></p>
+        <button onclick="adicionarAoCarrinho('Produto 1', 99.90)">Comprar</button>
+      </div>
+      <div class="produto">
+        <img src="https://via.placeholder.com/300x200" alt="Produto 2">
+        <h4>Produto 2</h4>
+        <p>R$ <span class="preco">149.90</span></p>
+        <button onclick="adicionarAoCarrinho('Produto 2', 149.90)">Comprar</button>
+      </div>
+      <div class="produto">
+        <img src="https://via.placeholder.com/300x200" alt="Produto 3">
+        <h4>Produto 3</h4>
+        <p>R$ <span class="preco">199.90</span></p>
+        <button onclick="adicionarAoCarrinho('Produto 3', 199.90)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="carrinho" class="carrinho">
+    <h3>Seu Carrinho</h3>
+    <ul id="lista-carrinho"></ul>
+    <p>Total: R$ <span id="total">0.00</span></p>
+    <button onclick="fecharCarrinho()">Fechar</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 LojaMod. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionarAoCarrinho(nome, preco) {
+      carrinho.push({ nome, preco });
+      total += preco;
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById("lista-carrinho");
+      const totalSpan = document.getElementById("total");
+      const count = document.getElementById("cart-count");
+
+      lista.innerHTML = "";
+
+      carrinho.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+        lista.appendChild(li);
+      });
+
+      totalSpan.textContent = total.toFixed(2);
+      count.textContent = carrinho.length;
+    }
+
+    function abrirCarrinho() {
+      document.getElementById("carrinho").style.display = "block";
+    }
+
+    function fecharCarrinho() {
+      document.getElementById("carrinho").style.display = "none";
+    }
+  </script>
+</body>
+</html>
